@@ -9,6 +9,7 @@ Rivet introduces the following changes to the upstream Task project:
 
 | Change | Area | Description |
 | :--- | :--- | :--- |
+| **Removed** | Task Compiler | Its gone! One of the stranger things in the original codebase, and responsible for the majority of issues, is now gone. |
 | **New**&nbsp;:lucide-rocket: | Lua | Lua script in Taskfiles! Replaces `for`, `if`, `status` and `preconditions`, enables so much more. |
 | **New**&nbsp;:lucide-rocket: | Namespaces | Namespaced tasks and variables for intuitive and automatic Taskfile parsing. Replaces `includes`. |
 | **Refactor**&nbsp;:lucide-circle-gauge: | Performance | AST Parsing optimization (4x gain). |
