@@ -51,34 +51,36 @@ Keeping workflows as named tasks (`rivet --list` and `rivet --list-all`) gives b
 
 
 !!! info "Benchmark System"
-    Intel(R) Core(TM) Ultra 9 285H (16-core laptop processor, 32 GB RAM) / Linux<br>Rivet v0.3.0; Task v3.53.1
+    Intel(R) Core(TM) Ultra 9 285H (16 CPUs exposed; 15 GiB RAM reported) / Linux<br>Go 1.26.0; Rivet source v0.42.0-10-gf59a4491 with uncommitted namespace, setup, variable and output optimizations<br>Task values retained from the v3.53.1 baseline
 
+Rivet values are averages of three 1-second benchmark runs and include executor setup and task execution. MB denotes 1,000,000 bytes; a dash indicates no Task baseline.
 
 | Workload | Rivet ms/op | Task ms/op | Speedup Factor (Rivet) | Rivet MB/op (allocs) | Task MB/op (allocs) |
 | :--- | :---: | :---: | :---: | :---: | :---: |
-| **Hello World** | **0.153** | 0.243 | **1.59x faster** | **0.119** <br> (826) | 0.292 <br> (991) |
-| **500 tasks, run single task** | **9.80** | 13.60 | **1.39x faster** | **8.77** <br> (118,929) | 12.69 <br> (137,203) |
-| **500 tasks, run all tasks** | **99.52** | 601.34 | **6.04x faster** | **123.23** <br> (729,849) | 903.63 <br> (1,667,291) |
-| **Mtime, 100 files / depth 2** | **1.23** | 1.50 | **1.22x faster** | **0.253** <br> (2,160) | 0.653 <br> (2,607) |
-| **Mtime, 500 files / depth 3** | **2.03** | 2.86 | **1.41x faster** | **0.616** <br> (4,605) | 1.138 <br> (5,100) |
-| **Mtime, 10k files / depth 3** | **20.41** | 30.17 | **1.48x faster** | **6.479** <br> (52,225) | 11.10 <br> (56,002) |
-| **Mtime, 10k files / depth 6** | **52.06** | 72.83 | **1.40x faster** | **12.63** <br> (92,595) | 17.81 <br> (89,701) |
+| **Hello World** | **0.191** | 0.243 | **1.27x faster** | **0.175** <br> (904) | 0.292 <br> (991) |
+| **500 tasks, run single task** | **9.678** | 13.60 | **1.41x faster** | **8.639** <br> (120,786) | 12.69 <br> (137,203) |
+| **500 tasks, run all tasks** | **109.918** | 601.34 | **5.47x faster** | **153.537** <br> (571,756) | 903.63 <br> (1,667,291) |
+| **Mtime, 100 files / depth 2** | **0.690** | 1.50 | **2.18x faster** | **0.337** <br> (2,265) | 0.653 <br> (2,607) |
+| **Mtime, 500 files / depth 3** | **1.759** | 2.86 | **1.63x faster** | **0.685** <br> (5,774) | 1.138 <br> (5,100) |
+| **Mtime, 10k files / depth 3** | **19.347** | 30.17 | **1.56x faster** | **8.419** <br> (72,401) | 11.10 <br> (56,002) |
+| **Mtime, 50k files / depth 3** | 109.240 | — | — | 39.595 <br> (352,496) | — |
+| **Mtime, 10k files / depth 6** | **71.513** | 72.83 | **1.02x faster** | **17.480** <br> (132,968) | 17.81 <br> (89,701) |
 
 
 !!! info "Single-Core Benchmark System"
-    Intel(R) Core(TM) Ultra 9 285H (16-core laptop processor, 32 GB RAM) / Linux<br>Pinned to one CPU core with `taskset` and `GOMAXPROCS=1`<br>Rivet v0.3.0; Task v3.53.1
+    Intel(R) Core(TM) Ultra 9 285H (16 CPUs exposed; 15 GiB RAM reported) / Linux<br>Pinned to CPU 0 with `taskset` and `GOMAXPROCS=1`<br>Go 1.26.0; Rivet source v0.42.0-10-gf59a4491 with the same uncommitted optimizations; Task values retained from the v3.53.1 baseline
 
 
 | Workload | Rivet ms/op | Task ms/op | Speedup Factor | Rivet MB/op (allocs) | Task MB/op (allocs) |
 | :--- | :---: | :---: | :---: | :---: | :---: |
-| **Hello World** | **0.182** | 0.471 | **2.58x faster** | **0.106** <br> (848) | 0.354 <br> (1,057) |
-| **500 tasks, run single task** | **12.244** | 14.687 | **1.20x faster** | **8.734** <br> (118,965) | 12.800 <br> (137,300) |
-| **500 tasks, run all tasks** | **147.890** | 734.922 | **4.97x faster** | **125.498** <br> (755,350) | 978.859 <br> (1,719,994) |
-| **Mtime, 100 files / depth 2** | **0.878** | 1.958 | **2.23x faster** | **0.221** <br> (2,129) | 0.693 <br> (2,601) |
-| **Mtime, 500 files / depth 3** | 3.040 | **2.609** | **1.17x slower** | **0.508** <br> (4,570) | 1.118 <br> (5,109) |
-| **Mtime, 10k files / depth 3** | **27.872** | 31.564 | **1.13x faster** | **6.198** <br> (52,163) | 10.631 <br> (55,946) |
-| **Mtime, 50k files / depth 3** | **106.945** | 174.133 | **1.63x faster** | **31.080** <br> (252,174) | 52.458 <br> (269,492) |
-| **Mtime, 10k files / depth 6** | 74.888 | **74.680** | **≈1.00x (tie)** | **12.334** <br> (92,514) | 16.516 <br> (89,563) |
+| **Hello World** | **0.137** | 0.471 | **3.44x faster** | **0.166** <br> (890) | 0.354 <br> (1,057) |
+| **500 tasks, run single task** | **12.704** | 14.687 | **1.16x faster** | **8.597** <br> (120,756) | 12.800 <br> (137,300) |
+| **500 tasks, run all tasks** | **156.481** | 734.922 | **4.70x faster** | **153.980** <br> (571,680) | 978.859 <br> (1,719,994) |
+| **Mtime, 100 files / depth 2** | **0.504** | 1.958 | **3.88x faster** | **0.278** <br> (2,222) | 0.693 <br> (2,601) |
+| **Mtime, 500 files / depth 3** | **2.016** | 2.609 | **1.29x faster** | **0.642** <br> (5,735) | 1.118 <br> (5,109) |
+| **Mtime, 10k files / depth 3** | **26.049** | 31.564 | **1.21x faster** | **7.682** <br> (72,290) | 10.631 <br> (55,946) |
+| **Mtime, 50k files / depth 3** | **131.663** | 174.133 | **1.32x faster** | **38.325** <br> (352,330) | 52.458 <br> (269,492) |
+| **Mtime, 10k files / depth 6** | 115.961 | **74.680** | **1.55x slower** | **16.232** <br> (132,812) | 16.516 <br> (89,563) |
 
 
 
@@ -89,5 +91,4 @@ Both Rivet and Task run quickly on the latest generation of high-performance lap
 The remaining architectural limitations that contribute to unnecessary CPU and memory use are:
 
 * **YAML parsing and Taskfile schema complexity:** This structural limitation might be addressed by simplifying the schema and migrating to a streaming YAML parser. The current parser itself does not appear to be the cause; experiments with `goccy/yaml` did not improve parsing performance.
-* **Compiler and variable handling:** Developing a single-pass, evaluate-on-demand compiler and template engine could reduce runtime and allocations by over 50%. This is the largest identified architectural inefficiency.
 * **Shell integration with `mvdan.cc`:** Shell operations are the second most expensive part of execution, after compilation. A different integration approach could improve performance, especially for tasks with multiple commands.
