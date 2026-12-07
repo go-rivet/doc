@@ -23,7 +23,7 @@ rivet [OPTIONS] [tasks...] [-- ARGS]
 | <span style="white-space: nowrap;">`--list`</span> | `-l` | Lists tasks with description of current Taskfile. |
 | <span style="white-space: nowrap;">`--list-all`</span> | `-a` | Lists tasks with or without a description. |
 | <span style="white-space: nowrap;">`--json`</span> | `-j` | Formats task list as JSON. |
-| <span style="white-space: nowrap;">`--sort <format>`</span> |  | Changes the order of the tasks when listed. [default|alphanumeric|none]. |
+| <span style="white-space: nowrap;">`--sort <format>`</span> |  | Changes the order of the tasks when listed. \[default\|alphanumeric\|none\]. |
 | <span style="white-space: nowrap;">`--status`</span> |  | Exits with non-zero exit code if any of the given tasks is not up-to-date. |
 | <span style="white-space: nowrap;">`--no-status`</span> |  | Ignore status when listing tasks as JSON |
 | <span style="white-space: nowrap;">`--nested`</span> |  | Nest namespaces when listing tasks as JSON |
@@ -34,8 +34,8 @@ rivet [OPTIONS] [tasks...] [-- ARGS]
 | :--- | :--- | :--- | :--- |
 | <span style="white-space: nowrap;">`--parallel`</span> | `-p` |  | Executes tasks provided on command line in parallel. |
 | <span style="white-space: nowrap;">`--concurrency <value>`</span> | `-C` | <span style="white-space: nowrap;">`RIVET_CONCURRENCY`</span> | Limit number of tasks to run concurrently. |
-| <span style="white-space: nowrap;">`--dry`</span> | `-n` | <span style="white-space: nowrap;">`RIVET_DRY`</span> | Prints tasks without executing commands. Task-level Lua still runs. |
-| <span style="white-space: nowrap;">`--super-dry`</span> |  | <span style="white-space: nowrap;">`RIVET_SUPER_DRY`</span> | Prints tasks without executing commands or Lua. |
+| <span style="white-space: nowrap;">`--dry`</span> | `-n` | <span style="white-space: nowrap;">`RIVET_DRY`</span> | Print tasks without executing commands; task-level Lua still runs. |
+| <span style="white-space: nowrap;">`--super-dry`</span> |  | <span style="white-space: nowrap;">`RIVET_SUPER_DRY`</span> | Print tasks without executing commands or Lua. |
 | <span style="white-space: nowrap;">`--summary`</span> |  |  | Show summary about a task. |
 | <span style="white-space: nowrap;">`--exit-code`</span> | `-x` |  | Pass-through the exit code of the task command. |
 | <span style="white-space: nowrap;">`--failfast`</span> | `-F` | <span style="white-space: nowrap;">`RIVET_FAILFAST`</span> | When running tasks in parallel, stop all tasks if one fails. |
@@ -50,6 +50,12 @@ rivet [OPTIONS] [tasks...] [-- ARGS]
 | <span style="white-space: nowrap;">`--taskfile <value>`</span> | `-t` | <span style="white-space: nowrap;">`RIVET_TASKFILE`</span> | Choose which Taskfile to run. |
 | <span style="white-space: nowrap;">`--global`</span> | `-g` |  | Runs global Taskfile, from $HOME/{T,t}askfile.{yml,yaml}. |
 
+### Sandbox flags
+
+| Option | Env | Description |
+| :--- | :--- | :--- |
+| <span style="white-space: nowrap;">`--sandbox <value>`</span> | <span style="white-space: nowrap;">`RIVET_SANDBOX`</span> | Run in a sandboxed environment. \[bwrap\]. |
+
 ### Watch flags
 
 | Option | Short | Description |
@@ -61,7 +67,7 @@ rivet [OPTIONS] [tasks...] [-- ARGS]
 
 | Option | Short | Env | Description |
 | :--- | :--- | :--- | :--- |
-| <span style="white-space: nowrap;">`--verbose <level>`</span> |  |  | Log verbosity level [info|debug|trace] or cumulative shorthand [-v|-vv|-vvv] |
+| <span style="white-space: nowrap;">`--verbose <level>`</span> |  |  | Log verbosity level \[info\|debug\|trace\] or cumulative shorthand \[-v\|-vv\|-vvv\] |
 | <span style="white-space: nowrap;">`--log <format>`</span> |  |  | Log format ("otel", "json", or "text"). |
 | <span style="white-space: nowrap;">`--color`</span> | `-c` | <span style="white-space: nowrap;">`RIVET_COLOR`</span> | Colored output. Enabled by default. Set flag to false or use NO_COLOR=1 to disable. |
 

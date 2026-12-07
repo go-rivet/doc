@@ -60,6 +60,7 @@ nav = [
     "usage/config.md",
     "usage/namespaces.md",
     "usage/lua.md",
+    "usage/sandbox.md",
     { "Schema" = [
       "usage/schema/global.md",
       "usage/schema/task.md",
