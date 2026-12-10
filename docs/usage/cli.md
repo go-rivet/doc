@@ -54,7 +54,7 @@ rivet [OPTIONS] [tasks...] [-- ARGS]
 
 | Option | Env | Description |
 | :--- | :--- | :--- |
-| <span style="white-space: nowrap;">`--sandbox <value>`</span> | <span style="white-space: nowrap;">`RIVET_SANDBOX`</span> | Run in a sandboxed environment. \[bwrap\]. |
+| <span style="white-space: nowrap;">`--sandbox <value>`</span> | <span style="white-space: nowrap;">`RIVET_SANDBOX`</span> | Run in a sandboxed environment. \[bwrap\|docker\]. |
 
 ### Watch flags
 

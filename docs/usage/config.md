@@ -24,6 +24,7 @@ Rivet can be configured using environment variables to control task execution, o
 | <span style="white-space: nowrap;">`RIVET_OUTPUT_GROUP_ERROR_ONLY`</span> | Print group output only on error. |
 | <span style="white-space: nowrap;">`RIVET_OUTPUT`</span> | Output configuration. |
 | <span style="white-space: nowrap;">`RIVET_REMOTE_CACHE_DIR`</span> | Directory to cache remote Taskfiles. |
+| <span style="white-space: nowrap;">`RIVET_SANDBOX_DOCKER_IMAGE`</span> | Docker sandbox image override. Defaults to `ghcr.io/go-rivet/rivet:latest-alpine`. |
 | <span style="white-space: nowrap;">`RIVET_TASKFILE`</span> | Choose which Taskfile to run. |
 | <span style="white-space: nowrap;">`RIVET_TIMEOUT`</span> | Timeout for downloading remote Taskfiles. |
 | <span style="white-space: nowrap;">`RIVET_TRUSTED_HOSTS`</span> | List of trusted hosts for remote Taskfiles (comma-separated). |

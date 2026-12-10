@@ -1,31 +1,18 @@
 # Sandbox
 
 A sandbox runs tasks in an isolated environment, limiting the files and
-resources that tasks can access.
+resources that a task can access.
 
-## Bubblewrap
-
-### Install
-
-Bubblewrap is available on Linux. On Ubuntu or Debian, install it with:
-
-```bash
-sudo apt-get install bubblewrap
-```
-
+Sandbox configurations are located under `{working_dir}/.rivet`. If a configuration file
+is not found in that location, then a default configuration file is created. This file can be edited as required.
 
 !!! info
 
-    **Ubuntu 24.04+ users:** Ubuntu restricts unprivileged user namespaces by default, which causes `bwrap` to fail with `bwrap: setting up uid map: Permission denied`.
+    The `.rivet` directory is mounted into the running sandbox as a read-only directory. This protects the sandbox configuration from modification by the sandboxed task.
 
-    To allow `bwrap` to create sandboxes, add an AppArmor profile for it and reload AppArmor.
+## Example
 
-
-
-### Example
-
-The following example shows how the Bubblewrap sandbox operates.
-Create the following files:
+This example works with either backend. Create the following files:
 
 ```yaml title="project/Taskfile.yml"
 version: 42
@@ -47,28 +34,54 @@ Inside the sandbox
 Outside the sandbox
 ```
 
-Change into the `project` directory and run the tasks.
+Change into the `project` directory. Run either command to read a file in the
+working directory:
 
-Access a file inside the sandbox:
-
-```bash title="Run the Bubblewrap example 'inside'"
+```bash title="Run with Bubblewrap"
 rivet --sandbox=bwrap inside
 ```
+
+```bash title="Run with Docker"
+rivet --sandbox=docker inside
+```
+
+Both print:
 
 ```text title="Expected output"
 Inside the sandbox
 ```
 
-Access a file outside the sandbox:
+Run either command to try to read a file outside the working directory:
 
-```bash title="Run the Bubblewrap example 'outside'"
+```bash title="Run with Bubblewrap"
 rivet --sandbox=bwrap outside
 ```
+
+```bash title="Run with Docker"
+rivet --sandbox=docker outside
+```
+
+Both fail because the file is not available in the sandbox:
 
 ```text title="Expected output"
 cat: ../outside/message.txt: No such file or directory
 ```
 
+## Bubblewrap
+
+### Install
+
+Bubblewrap is available on Linux. On Ubuntu or Debian, install it with:
+
+```bash
+sudo apt-get install bubblewrap
+```
+
+!!! info
+
+    **Ubuntu 24.04+ users:** Ubuntu restricts unprivileged user namespaces by default, which causes `bwrap` to fail with `bwrap: setting up uid map: Permission denied`.
+
+    To allow `bwrap` to create sandboxes, add an AppArmor profile for it and reload AppArmor.
 
 ### Configuration
 
@@ -90,5 +103,65 @@ With the default configuration:
 - Network access is not blocked. Environment variables are passed through, so
   tasks can access inherited secrets even when their files are not mounted.
 
-Review the generated arguments and adjust them for your needs. The sandbox
-does not, by default, protect network access or environment secrets.
+
+## Docker
+
+### Install
+
+Install [Docker Engine](https://docs.docker.com/engine/install/) or Docker
+Desktop, and make sure the `docker` CLI is available in your `PATH` and can
+connect to a running Docker daemon.
+
+### Configuration
+
+Rivet creates a default configuration file at `.rivet/docker.yml` in the
+current working directory if one does not already exist. Edit this YAML file
+to customize the Docker sandbox; Rivet reuses it on subsequent runs.
+
+```yaml title=".rivet/docker.yml"
+image: ghcr.io/go-rivet/rivet:latest-alpine
+entrypoint: /usr/local/bin/rivet
+network: bridge
+pass_environment: true
+mounts:
+  # - source: ../shared-data
+  #   target: /shared-data
+  #   read_only: true
+run_args: []
+```
+
+The default image includes Rivet and common command-line tools. Use an image
+that contains a compatible Rivet binary and any commands required by your
+tasks. Set the `RIVET_SANDBOX_DOCKER_IMAGE` process environment variable to
+override the configured image; values in task environment files do not
+override it.
+
+!!! info
+
+    The (default) sandbox docker image can be set via the `RIVET_SANDBOX_DOCKER_IMAGE`
+    environment variable, and overridden in the configuration file. This environment
+    variable cannot be adjusted by the task running in the sandbox.
+
+Configuration options:
+
+- `image`: Docker image to run. Defaults to `ghcr.io/go-rivet/rivet:latest-alpine`.
+- `entrypoint`: Rivet executable inside the image. Defaults to
+  `/usr/local/bin/rivet`.
+- `network`: Docker network mode. Defaults to `bridge`; set it to `none` to
+  disable network access.
+- `pass_environment`: pass the host process environment into the container.
+  Defaults to `true`. Disable it if tasks should not inherit host environment
+  variables, including secrets.
+- `mounts`: additional bind mounts. Each mount requires a host `source` and
+  an absolute container `target`; relative sources are resolved from the
+  working directory. Mounts are writable unless `read_only: true`.
+- `run_args`: extra arguments appended to `docker run`, for example
+  `["--user", "1000:1000"]` to override the default host UID and GID.
+
+With the default configuration:
+
+- The working directory is mounted read/write. The root Taskfile directory
+  and Taskfile location are mounted read-only when available; later mounts at
+  the same target replace earlier ones.
+- The container runs with the host user's UID and GID, and the working
+  directory must be writable by that user.
